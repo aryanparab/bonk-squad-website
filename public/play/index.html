@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08090b"><meta name="description" content="Play the current Bonk Squad build. Switch forms, build momentum and clear the waves."><title>Play Bonk Squad</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#08090b;color:#e4eaff;font-family:system-ui,sans-serif;overflow:hidden}header{height:60px;display:flex;justify-content:space-between;align-items:center;padding:0 24px;border-bottom:1px solid #273046;background:#0d111b}a{color:#b9caff;text-decoration:none;font-size:13px}strong{font-size:15px;letter-spacing:-.3px}header span{font-size:11px;color:#8e9dbb}main{height:calc(100dvh - 60px);display:grid;place-items:center}#game-shell{position:relative;width:min(100vw,calc((100dvh - 60px)*16/9));aspect-ratio:16/9;background:#0a0d15}canvas{width:100%;height:100%;display:block;outline:none}#loading{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#162b69,#080c17 70%);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px}#loading h1{font-size:clamp(32px,6vw,65px);font-weight:900;letter-spacing:-3px;margin:0;color:#fafcff}#loading p{font-size:13px;color:#9fafcd;margin:0}progress{appearance:none;width:min(270px,65%);height:5px;border:0;border-radius:8px;background:#233155;overflow:hidden}progress::-webkit-progress-bar{background:#233155}progress::-webkit-progress-value{background:#779aff}#status{font-size:11px;color:#9ab4ed;min-height:18px}#error{display:none;position:absolute;inset:0;z-index:4;padding:35px;background:#111421;align-items:center;justify-content:center;flex-direction:column;text-align:center;line-height:1.7;font-size:14px;white-space:pre-wrap}button{font:inherit;background:#385cdb;border:1px solid #8ba7ff;color:#fff;border-radius:4px;padding:8px 13px;cursor:pointer;font-size:12px}button:hover{background:#5778e1}button:focus-visible,a:focus-visible{outline:2px solid #90aaff;outline-offset:4px}.control-hint{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:10px;color:#7d8dab;pointer-events:none}#game-shell:fullscreen{width:100%;height:100%;display:grid;place-items:center;background:#08090b}#game-shell:fullscreen canvas{width:min(100vw,calc(100vh*16/9));height:auto;aspect-ratio:16/9}@media(max-width:650px){header{height:55px;padding:0 14px}header span{display:none}header a{font-size:11px}strong{font-size:13px}button{font-size:10px;padding:7px 9px}main{height:calc(100dvh - 55px)}#game-shell{width:100vw}#loading h1{letter-spacing:-1px}.control-hint{font-size:9px;bottom:24px}}
+</style>
+</head>
+<body>
+<header><a href="../">Back to Bonk Squad</a><strong>BONK SQUAD <span>· CURRENT PLAYTEST</span></strong><button id="fullscreen">Fullscreen</button></header>
+<main><div id="game-shell"><canvas id="unity-canvas" width="1280" height="720" tabindex="0" aria-label="Bonk Squad game. WASD to move, Space to switch forms, Q to Dash."></canvas><div id="loading"><h1>BONK SQUAD</h1><p>A little patience. A whole lot of chaos.</p><progress id="progress" max="1" value="0" aria-label="Loading game"></progress><div id="status" role="status">Getting the arena ready…</div></div><div id="error" role="alert"></div></div></main><div class="control-hint">KEYBOARD PLAY · WASD TO MOVE · SPACE TO SWITCH · Q TO DASH</div>
+<script>
+const canvas=document.getElementById('unity-canvas');
+const loading=document.getElementById('loading');
+let game;
+function showError(message){const error=document.getElementById('error');error.style.display='flex';error.textContent='The game could not finish loading.\n'+message+'\nPlease reload to try again.';loading.style.display='none';}
+const script=document.createElement('script');
+script.src="Build/current-build.loader.js";
+script.onerror=()=>showError('Unable to download the game loader.');
+script.onload=()=>createUnityInstance(canvas,{"dataUrl": "Build/current-build.data.unityweb", "frameworkUrl": "Build/current-build.framework.js.unityweb", "codeUrl": "Build/current-build.wasm.unityweb", "streamingAssetsUrl": "StreamingAssets", "companyName": "Bonk Squad", "productName": "Bonk Squad", "productVersion": "451ac64", "matchWebGLToCanvasSize": true, "devicePixelRatio": 1.5},progress=>{document.getElementById('progress').value=progress;document.getElementById('status').textContent=Math.round(progress*100)+'% — getting ready to bonk';}).then(instance=>{game=instance;loading.style.display='none';canvas.focus();}).catch(showError);
+document.body.appendChild(script);
+document.getElementById('fullscreen').addEventListener('click',()=>{if(game)game.SetFullscreen(1);});
+</script>
+</body></html>

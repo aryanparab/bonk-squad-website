@@ -1,0 +1,12 @@
+{
+  "branch": "Aryan-dev",
+  "commit": "451ac64400f51e16e1c5d480b6e958d6ab54b603",
+  "scene": "Map01_RefractionArena",
+  "scenes": [
+    "Map01_RefractionArena",
+    "TutorialArena",
+    "SampleScene"
+  ],
+  "build_result": "Succeeded",
+  "models": "Exported from this same Unity project snapshot"
+}
