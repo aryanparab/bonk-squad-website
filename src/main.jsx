@@ -29,7 +29,7 @@ import "./motion-sections.css";
 import { ScrollSection } from "./ScrollPresentation.jsx";
 import { EnemyIntroductions } from "./ChapterScenes.jsx";
 const PlayerScene = lazy(() => import("./PlayerScene.jsx"));
-const playUrl = `${import.meta.env.BASE_URL}play/index.html`;
+const playUrl = "https://victelepa.github.io/BonkSquad/?v=cb994c3";
 const enemies = [
   {
     name: "Mortar",
