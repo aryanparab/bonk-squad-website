@@ -28,6 +28,7 @@ import {
 import "./motion-sections.css";
 import { ScrollSection } from "./ScrollPresentation.jsx";
 import { EnemyIntroductions } from "./ChapterScenes.jsx";
+import { PlaytestFindings } from "./PlaytestFindings.jsx";
 const PlayerScene = lazy(() => import("./PlayerScene.jsx"));
 const playUrl = "https://victelepa.github.io/BonkSquad/?v=cb994c3";
 const enemies = [
@@ -161,6 +162,9 @@ function App() {
           </a>
           <a onClick={() => setMenu(false)} href="#enemies">
             The enemies
+          </a>
+          <a onClick={() => setMenu(false)} href="#playtest">
+            Playtest findings
           </a>
         </nav>
         <a className="nav-play" href={playUrl}>
@@ -336,6 +340,7 @@ function App() {
           <EnemyIntroductions enemies={enemies} />
         </ScrollSection>
         <DashHealthSection />
+        <PlaytestFindings />
         <ScrollSection className="section faq">
           <Reveal>
             <span className="eyebrow">BEFORE YOU BONK</span>
