@@ -1851,3 +1851,9 @@
     font-size: 13px;
   }
 }
+
+/* Native YouTube controls stay unobstructed at every screen size. */
+.gameplay-film.youtube-gameplay { aspect-ratio:16/9; }
+.youtube-gameplay iframe { display:block; width:100%; height:100%; border:0; }
+.youtube-gameplay::after { display:none; }
+.gameplay-footnote a { color:#a9bcff; text-underline-offset:3px; }

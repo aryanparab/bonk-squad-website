@@ -8,9 +8,6 @@ import {
   useSpring,
 } from "motion/react";
 import {
-  Play,
-  Pause,
-  Maximize2,
   RotateCcw,
   Heart,
   Zap,
@@ -61,11 +58,7 @@ function Stage(props) {
 
 export function GameplaySection() {
   const section = useRef(null);
-  const video = useRef(null);
-  const inView = useInView(section, { amount: 0.15 });
   const reducedMotion = useReducedMotion();
-  const [paused, setPaused] = useState(!!reducedMotion);
-  const [blocked, setBlocked] = useState(false);
   const { scrollYProgress } = useScroll({
     target: section,
     offset: ["start end", "end start"],
@@ -85,15 +78,6 @@ export function GameplaySection() {
     [0, 0.45, 1],
     reducedMotion ? [0, 0, 0] : [5, 0, 0],
   );
-  useEffect(() => {
-    if (!video.current) return;
-    if (!inView || paused) video.current.pause();
-    else
-      video.current
-        .play()
-        .then(() => setBlocked(false))
-        .catch(() => setBlocked(true));
-  }, [inView, paused]);
   return (
     <ScrollSection
       id="about"
@@ -125,70 +109,20 @@ export function GameplaySection() {
         </div>
       </Reveal>
       <div className="video-perspective">
-        <motion.div className="gameplay-film" style={{ scale, rotateX }}>
-          <video
-            ref={video}
-            loop
-            muted
-            playsInline
-            preload="metadata"
-            poster={`${import.meta.env.BASE_URL}assets/gameplay-poster.jpg`}
-            aria-label="Recorded Bonk Squad gameplay showing form switching, enemies, health and Dash"
-          >
-            <source
-              src={`${import.meta.env.BASE_URL}assets/gameplay.mp4`}
-              type="video/mp4"
-            />
-          </video>
-          <div className="film-corner top-left" />
-          <div className="film-corner top-right" />
-          <div className="film-corner bottom-left" />
-          <div className="film-corner bottom-right" />
-          <div className="film-topline">
-            <span>THE REAL THING. IN MOTION.</span>
-            <span>GAMEPLAY CAPTURE</span>
-          </div>
-          <div className="film-controls">
-            <span className="film-caption">
-              YOUR MOMENTUM.
-              <br />
-              <b>YOUR MAYHEM.</b>
-            </span>
-            <div>
-              <button
-                onClick={() => {
-                  if (blocked) {
-                    video.current
-                      .play()
-                      .then(() => {
-                        setBlocked(false);
-                        setPaused(false);
-                      })
-                      .catch(() => setBlocked(true));
-                  } else setPaused(!paused);
-                }}
-                aria-label={
-                  paused || blocked
-                    ? "Play gameplay video"
-                    : "Pause gameplay video"
-                }
-              >
-                {paused || blocked ? <Play size={18} /> : <Pause size={18} />}
-              </button>
-              <button
-                aria-label="View gameplay fullscreen"
-                onClick={() =>
-                  video.current?.requestFullscreen?.().catch(() => {})
-                }
-              >
-                <Maximize2 size={18} />
-              </button>
-            </div>
-          </div>
+        <motion.div className="gameplay-film youtube-gameplay" style={{ scale, rotateX }}>
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/mA_3ry-q6xM?rel=0&playsinline=1"
+            title="Bonk Squad gameplay video"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
         </motion.div>
       </div>
       <div className="gameplay-footnote">
         <span>SINGLE PLAYER. TWO FORMS. SIX WAVES.</span>
+        <a href="https://www.youtube.com/watch?v=mA_3ry-q6xM" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
         <span>Clear every enemy before time or health runs out.</span>
       </div>
     </ScrollSection>
