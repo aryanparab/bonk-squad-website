@@ -135,7 +135,10 @@ export function GameplaySection() {
             poster={`${import.meta.env.BASE_URL}assets/gameplay-poster.jpg`}
             aria-label="Recorded Bonk Squad gameplay showing form switching, enemies, health and Dash"
           >
-            <source src={`${import.meta.env.BASE_URL}assets/gameplay.mp4`} type="video/mp4" />
+            <source
+              src={`${import.meta.env.BASE_URL}assets/gameplay.mp4`}
+              type="video/mp4"
+            />
           </video>
           <div className="film-corner top-left" />
           <div className="film-corner top-right" />
@@ -210,6 +213,23 @@ export function FormsSection() {
           <em>Two ways to make a mess.</em>
         </h2>
         <p>Carry your momentum. Change your approach.</p>
+        <div
+          className="shared-form-controls"
+          aria-label="Controls shared by both forms"
+        >
+          <span>
+            <span className="shared-movement-keys">
+              <kbd>W</kbd>
+              <kbd>A</kbd>
+              <kbd>S</kbd>
+              <kbd>D</kbd>
+            </span>{" "}
+            Move in both forms
+          </span>
+          <span>
+            <kbd>Space</kbd> Switch forms
+          </span>
+        </div>
       </Reveal>
       <div className="forms-grid">
         <Reveal className="form-card ball-card">
@@ -273,26 +293,6 @@ export function FormsSection() {
               scenario="robot"
               label="Actual robot form making controlled right angle turns along a directional route"
             />
-            <div className="direction-keys" aria-hidden="true">
-              {["W", "A", "S", "D"].map((key, index) => (
-                <motion.kbd
-                  key={key}
-                  animate={
-                    reducedMotion
-                      ? {}
-                      : { backgroundColor: ["#151c2c", "#526ce0", "#151c2c"] }
-                  }
-                  transition={{
-                    duration: 2,
-                    delay: index * 2,
-                    repeat: Infinity,
-                    repeatDelay: 6,
-                  }}
-                >
-                  {key}
-                </motion.kbd>
-              ))}
-            </div>
           </div>
           <div className="direction-readout">
             <Crosshair size={15} />
@@ -402,7 +402,10 @@ function HudHearts({ health, hit }) {
           transition={{ delay: i * 0.04 }}
         >
           <span className="hud-heart-sprite" aria-hidden="true">
-            <img src={`${import.meta.env.BASE_URL}assets/hud/HeartTrack.png`} alt="" />
+            <img
+              src={`${import.meta.env.BASE_URL}assets/hud/HeartTrack.png`}
+              alt=""
+            />
             <img
               src={`${import.meta.env.BASE_URL}assets/hud/HeartFill.png`}
               alt=""
@@ -425,8 +428,16 @@ function HudCharges({ count }) {
           animate={{ scale: i < count ? 1 : 0.8, opacity: i < count ? 1 : 0.2 }}
           className={`game-orb ${i < count ? "charged" : ""}`}
         >
-          <img src={`${import.meta.env.BASE_URL}assets/hud/OrbTrack.png`} alt="" />
-          {i < count && <img src={`${import.meta.env.BASE_URL}assets/hud/OrbFill.png`} alt="" />}
+          <img
+            src={`${import.meta.env.BASE_URL}assets/hud/OrbTrack.png`}
+            alt=""
+          />
+          {i < count && (
+            <img
+              src={`${import.meta.env.BASE_URL}assets/hud/OrbFill.png`}
+              alt=""
+            />
+          )}
         </motion.i>
       ))}
     </div>

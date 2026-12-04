@@ -272,21 +272,6 @@
   border: 1px dashed #7287c735;
   transform: skewY(-18deg) rotate(10deg);
 }
-.direction-keys {
-  position: absolute;
-  bottom: 18px;
-  right: 25px;
-  display: flex;
-  gap: 4px;
-}
-.direction-keys kbd {
-  font-size: 11px;
-  min-width: 24px;
-  height: 25px;
-  text-align: center;
-  line-height: 20px;
-  border-color: #657fcf40;
-}
 .speed-readout {
   height: 26px;
   display: flex;
@@ -1828,5 +1813,41 @@
   }
   .scroll-chapter.health-section {
     padding-top: 70px;
+  }
+}
+
+.shared-form-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  margin-top: 24px;
+  color: #b8c1d5;
+  font-size: 14px;
+}
+.shared-form-controls > span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.shared-movement-keys {
+  display: flex;
+  gap: 4px;
+}
+.shared-form-controls kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 27px;
+  height: 29px;
+  padding: 0 7px;
+  border: 1px solid #657fcf55;
+  border-radius: 5px;
+  background: #141b2a;
+  color: #e4ebff;
+  font-size: 12px;
+}
+@media (max-width: 700px) {
+  .shared-form-controls {
+    gap: 14px;
+    font-size: 13px;
   }
 }
